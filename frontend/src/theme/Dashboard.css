@@ -1,0 +1,82 @@
+
+.dashboard {
+    min-height: 100vh;
+    width: 100%;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 2rem;
+    text-align: center;
+
+    background-color: #242424;
+    color: rgba(255, 255, 255, 0.87);
+
+    font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+.dashboard h1 {
+    font-size: 3.2em;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+}
+
+.dashboard-subtitle {
+    color: #888;
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+}
+
+.dashboard-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(200px, 280px));
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 600px;
+}
+
+.dashboard-buttons button {
+    min-height: 130px;
+    padding: 1.5rem;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    background-color: #1a1a1a;
+    color: white;
+
+    font-size: 1.4rem;
+    font-weight: 600;
+    font-family: inherit;
+
+    cursor: pointer;
+    transition: border-color 0.25s, background-color 0.25s;
+}
+
+.dashboard-buttons button:hover {
+    border-color: #646cff;
+    background-color: #303030;
+}
+
+.dashboard-buttons button:focus-visible {
+    outline: 3px solid #646cff;
+    outline-offset: 4px;
+}
+
+@media (max-width: 550px) {
+    .dashboard-buttons {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+    }
+
+    .dashboard h1 {
+        font-size: 2.4em;
+    }
+
+    .dashboard-buttons button {
+        min-height: 90px;
+    }
+}
