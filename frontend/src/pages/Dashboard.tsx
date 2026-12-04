@@ -21,12 +21,8 @@ function Dashboard() {
                     Medication
                 </button>
 
-                <button onClick={() => navigate('/settings')}>
-                    Settings
-                </button>
-
-                <button onClick={() => navigate('/about')}>
-                    About
+                <button onClick={() => navigate('/follow mode')}>
+                    Follow mode
                 </button>
             </div>
         </main>
