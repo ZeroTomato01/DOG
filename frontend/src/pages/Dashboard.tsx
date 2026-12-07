@@ -1,28 +1,44 @@
 
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router'
 import '../theme/Dashboard.css'
 
 function Dashboard() {
+    const { t, i18n } = useTranslation();
     const navigate = useNavigate()
+
+    const toggleLanguage = () => {
+        const newLanguage =
+            i18n.language === 'nl' ? 'en' : 'nl';
+
+        i18n.changeLanguage(newLanguage);
+    };
 
     return (
         <main className="dashboard">
-            <h1>DOG Assistant</h1>
+            <button className="language-button" onClick={toggleLanguage}>
+                🌐 {t('dashboard.language')}
+            </button>
+            <h1>{t('dashboard.title')}</h1>
             <p className="dashboard-subtitle">
-                Welcome! What would you like to do?
+                {t('dashboard.subtitle')}
             </p>
 
             <div className="dashboard-buttons">
                 <button onClick={() => navigate('/exercises')}>
-                    Exercises
+                    {t('dashboard.exercises')}
                 </button>
 
                 <button onClick={() => navigate('/medication')}>
-                    Medication
+                    {t('dashboard.medication')}
                 </button>
 
                 <button onClick={() => navigate('/follow mode')}>
-                    Follow mode
+                    {t('dashboard.followMode')}
+                </button>
+
+                <button onClick={() => navigate('/about')}>
+                    {t('dashboard.about')}
                 </button>
             </div>
         </main>

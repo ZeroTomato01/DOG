@@ -1,5 +1,6 @@
 
 .dashboard {
+    position: relative;
     min-height: 100vh;
     width: 100%;
     box-sizing: border-box;
@@ -92,3 +93,53 @@
         font-size: 1.8rem;
     }
 }
+
+.language-button {
+position: absolute;
+top: 3rem;
+left: 3rem;
+
+width: 320px;
+height: 115px;
+
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 12px;
+
+padding: 1rem;
+
+background-color: #1a1a1a;
+color: #ffffff;
+
+border: 2px solid #444;
+border-radius: 14px;
+
+font-family: inherit;
+font-size: 1.8rem;
+font-weight: 600;
+
+cursor: pointer;
+user-select: none;
+touch-action: manipulation;
+
+transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.language-button:hover {
+background-color: #303030;
+border-color: #646cff;
+}
+
+.language-button:active {
+transform: scale(0.96);
+}
+
+.language-button:focus-visible {
+outline: 3px solid #646cff;
+outline-offset: 5px;
+}
+
