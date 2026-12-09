@@ -317,3 +317,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# DOG local database
+backend/python/data/
+
+# C++ build output and models
+backend/cpp/**/build/
