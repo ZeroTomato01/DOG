@@ -7,8 +7,6 @@ Tauri + React  ->  Python + FastAPI (+ SQLite)  <-  C++ Vision (webcam)
                                                 <-  C++ Unitree SDK2 (planned)
 ```
 
-Services talk to Python over WebSocket, events only: [docs/protocol.md](docs/protocol.md).
-
 ## Frontend
 ```
 cd frontend && npm install && npm run dev
@@ -23,6 +21,12 @@ copy .env.example .env                            # Linux: cp
 uvicorn app.main:app --reload                     # docs: /docs
 pytest
 ```
+SQLite file: `backend/python/data/dog.db` (created on start, git-ignored; override with `DOG_DATABASE_PATH`). Stored events: `GET /api/events`.
+
+API (see `/docs`): create profile `POST /api/clients {name}`, login `POST /api/auth/login {name}` (name only, unique names, returns bearer token), then `exercises`, `medication-schedules`, `medication-logs` per client.
+Medication alarm: at the scheduled time the backend pushes `medication_alarm` on `ws://localhost:8000/api/ws/client?token=...`; the frontend answers `{"type":"medication_response","log_id":1,"status":"taken"|"not_taken"}`; unanswered after 30 min = `missed`. Set `DOG_TIMEZONE=Europe/Amsterdam` in `.env`.
+
+Voice: put `DOG_NOVA_API_KEY=...` in `backend/python/.env`. `POST /api/voice/command` takes a 16 kHz mono WAV (`Content-Type: audio/wav`), transcribes it with Nova, understands "ja, genomen" / "nee, nog niet" (also English) and answers the pending dose. Free-form commands: `POST /api/voice/assistant` (speech, then a Nova chat model, `DOG_NOVA_CHAT_MODEL`) with the system prompt in `backend/python/prompts/voice_assistant.md`, edit it any time (no restart). The assistant remembers only the last few exchanges (RAM, `DOG_VOICE_HISTORY_TURNS=3`, `_CHARS=1200`, `_IDLE_S=180`); `?new_session=true`, `DELETE /api/voice/assistant/history` and logout reset it. Spoken replies: `POST /api/voice/speak {text}` returns WAV (Nova voice Lotte, `DOG_NOVA_TTS_VOICE`); repeated phrases come from a RAM cache (`DOG_TTS_CACHE_MB=32`, 0 = off, header `X-TTS-Cache`). Only the key stays on the server; audio is not stored.
 
 ## Vision (C++, Debian / Pi 5)
 ```

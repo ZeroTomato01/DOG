@@ -3,6 +3,7 @@ import logging
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from pydantic import ValidationError
 
+from app.db.models import Event
 from app.schemas.events import PAYLOAD_MODELS, PROTOCOL_VERSION, Envelope, Hello
 from app.services.registry import registry
 
@@ -10,6 +11,16 @@ logger = logging.getLogger("dog.ws")
 router = APIRouter()
 
 KNOWN_SERVICES = {"vision"}  # "robot" is added with the Unitree service
+
+
+async def _store(ws: WebSocket, source: str, type_: str, ts: int, payload: dict) -> None:
+    """Persist an event. A database problem must not drop the service connection."""
+    try:
+        async with ws.app.state.db.sessionmaker() as session:
+            session.add(Event(ts=ts, source=source, type=type_, payload=payload))
+            await session.commit()
+    except Exception:
+        logger.exception("could not store %s event", type_)
 
 
 @router.websocket("/ws/services/{name}")
@@ -53,6 +64,8 @@ async def service_socket(ws: WebSocket, name: str) -> None:
                 await ws.send_json({"type": "error", "message": str(exc)[:200]})
                 continue
             registry.record(name, env.type, env.ts, payload)
+            if env.type != "heartbeat":
+                await _store(ws, name, env.type, env.ts, payload)
     except WebSocketDisconnect:
         pass
     finally:

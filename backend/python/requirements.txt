@@ -3,7 +3,7 @@ uvicorn[standard]
 pydantic
 pydantic-settings
 python-dotenv
-sqlalchemy
+sqlalchemy[asyncio]
 aiosqlite
 httpx
 websockets

@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
 
 from app.core.config import get_settings
 from app.services.registry import registry
@@ -15,13 +15,14 @@ async def health() -> dict:
 
 
 @router.get("/status")
-async def status() -> dict:
+async def status(request: Request) -> dict:
     """Overall system status for the frontend.
 
-    Vision comes from the live service registry; the robot service and the
-    database are placeholders until they exist.
+    Vision comes from the live service registry; the robot service is a
+    placeholder until it exists.
     """
     settings = get_settings()
+    db = getattr(request.app.state, "db", None)
     return {
         "application": settings.app_name,
         "version": settings.version,
@@ -29,6 +30,6 @@ async def status() -> dict:
         "services": {
             "robot": {"state": "offline"},
             "vision": registry.summary("vision"),
-            "database": {"state": "not_configured"},
+            "database": {"state": "ok" if db and await db.ping() else "error"},
         },
     }
