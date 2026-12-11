@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOG test frontend</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <b>DOG <small>test frontend</small></b>
+    <span id="pills"></span>
+  </header>
+  <p id="msg" role="status"></p>
+
+  <main>
+    <section><h2>Backend</h2>
+      <div class="row"><input id="base" size="28"><button id="save-base" class="grey">Set</button></div>
+      <pre id="status">...</pre>
+    </section>
+
+    <section><h2>Profile</h2>
+      <div class="row"><input id="name" placeholder="name" size="16">
+        <button id="create">Create</button><button id="login">Login</button><button id="logout" class="grey">Logout</button></div>
+      <p id="who" class="muted">Not logged in</p>
+    </section>
+
+    <section><h2>Vision simulator <small class="muted">(acts like the C++ service)</small></h2>
+      <div class="row"><button id="v-connect">Connect</button><button id="v-disconnect" class="grey">Disconnect</button><span id="v-state" class="muted">disconnected</span></div>
+      <div class="row"><button class="grey v-send" data-ev="present:true">Person in</button><button class="grey v-send" data-ev="present:false">Person out</button></div>
+      <div class="row"><button class="grey v-send" data-ev="posture:upright">Upright</button><button class="grey v-send" data-ev="posture:sitting">Sitting</button>
+        <button class="red v-send" data-ev="posture:lying">Lying</button><button class="grey v-send" data-ev="posture:unknown">Unknown</button></div>
+      <div class="row"><button class="grey v-send" data-ev="fault">Fault</button><button class="grey v-send" data-ev="bad">Invalid msg</button></div>
+    </section>
+
+    <section data-auth><h2>Exercises</h2>
+      <div class="row"><input id="ex-name" placeholder="name" size="14"><input id="ex-reps" type="number" value="10" min="1" style="width:4.5em">
+        <input id="ex-time" placeholder="HH:MM" maxlength="5" size="5" title="24-hour time, e.g. 14:30"></div>
+      <div class="row"><input id="ex-text" placeholder="instructions" size="32"><button id="ex-add">Add</button></div>
+      <ul id="ex-list"></ul>
+    </section>
+
+    <section data-auth><h2>Medication schedule</h2>
+      <div class="row"><input id="md-name" placeholder="medication" size="14"><input id="md-dose" placeholder="dosage" size="10">
+        <input id="md-time" placeholder="HH:MM" maxlength="5" size="5" value="08:00" title="24-hour time, e.g. 14:30"></div>
+      <div class="row"><button id="md-add">Add</button><button id="md-soon" class="blue">Add, due in 1 min</button></div>
+      <p class="muted">Times are 24-hour (e.g. 14:30). Alarm fires within ~10 s after the time. Server time zone is used, so run the backend on this machine or set DOG_TIMEZONE.</p>
+      <ul id="md-list"></ul>
+    </section>
+
+    <section><h2>WebSocket / request log <button id="log-clear" class="grey small">Clear</button></h2>
+      <pre id="log"></pre>
+    </section>
+
+    <section data-auth class="span2"><h2>Dose log <button id="logs-refresh" class="grey small">Refresh</button></h2>
+      <table id="logs"></table>
+    </section>
+
+        <section data-auth><h2>Voice test <small id="voice-state" class="muted"></small></h2>
+      <div class="row"><select id="v-lang"><option value="nl">Dutch</option><option value="en">English</option></select>
+        <button id="voice-test" class="blue">Start voice test</button></div>
+      <label class="muted"><input type="checkbox" id="auto-listen" checked> Listen automatically when an alarm rings</label><br>
+      <label class="muted"><input type="checkbox" id="barge-in" checked> Let me interrupt DOG while it speaks (use headphones if your speakers cause false stops)</label>
+      <p class="muted">Opens the mic. Only 5-second windows that contain speech go to Nova: speech-to-text, then a chat model with the system prompt in <code>backend/python/prompts/voice_assistant.md</code> (edit it any time). DOG's answer is spoken with Nova (voice: Lotte). Stays open until you stop it or a minute passes without speech.</p>
+    </section>
+
+    <section class="span2"><h2>Stored events
+      <select id="ev-type"><option value="">all</option><option>person_present</option><option>posture_changed</option><option>fault</option></select>
+      <button id="ev-refresh" class="grey small">Refresh</button></h2>
+      <table id="events"></table>
+    </section>
+
+    <section><h2>Speech to text <button id="tr-clear" class="grey small">Clear</button></h2>
+      <p class="muted">Everything said: what the mic picked up (via Nova) and what DOG says back.</p>
+      <div id="transcript"></div>
+    </section>
+
+    
+
+    
+  </main>
+
+  <div id="alarm" hidden>
+    <div class="box">
+      <h1>Medication</h1>
+      <p id="alarm-text"></p>
+      <div class="row"><button id="taken" class="big">Taken</button><button id="not-taken" class="big red">Not taken</button></div>
+      <p id="alarm-mic" class="mic"></p>
+      <p id="alarm-voice-msg" class="muted"></p>
+      <p id="alarm-more" class="muted"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

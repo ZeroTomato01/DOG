@@ -322,6 +322,3 @@ backend/python/data/
 
 # C++ build output and models
 backend/cpp/**/build/
-
-# Local throwaway test frontend
-test_frontend/
